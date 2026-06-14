@@ -1,0 +1,69 @@
+<div class="container page">
+  <div class="section-head">
+    <h1>Your Cart</h1>
+  </div>
+
+  @if (loading()) {
+    <div class="spinner"></div>
+  } @else if (items().length === 0) {
+    <div class="empty-state">
+      <div class="icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Looks like you haven't added anything yet.</p>
+      <a routerLink="/" class="btn btn-primary">Browse products</a>
+    </div>
+  } @else {
+    <div class="layout">
+      <div class="items">
+        @for (item of items(); track itemId(item)) {
+          <div class="card row">
+            <div class="thumb">
+              @if (img(item); as src) {
+                <img [src]="src" [alt]="item.product.name" />
+              } @else {
+                <div class="ph">{{ item.product.name.charAt(0) }}</div>
+              }
+            </div>
+            <div class="meta">
+              <a [routerLink]="['/product', item.product.id]" class="name">{{
+                item.product.name
+              }}</a>
+              <span class="muted">{{ item.product.brand }}</span>
+              <span class="unit muted">{{ item.unitPrice | currency }} each</span>
+            </div>
+            <div class="qty">
+              <button (click)="changeQty(item, item.quantity - 1)" [disabled]="item.quantity <= 1">
+                −
+              </button>
+              <span>{{ item.quantity }}</span>
+              <button (click)="changeQty(item, item.quantity + 1)">+</button>
+            </div>
+            <div class="line price">{{ item.unitPrice * item.quantity | currency }}</div>
+            <button class="btn btn-danger remove" (click)="remove(item)">✕</button>
+          </div>
+        }
+      </div>
+
+      <aside class="summary card">
+        <h3>Order summary</h3>
+        <div class="line-item">
+          <span class="muted">Items ({{ cart.count() }})</span>
+          <span>{{ total() | currency }}</span>
+        </div>
+        <div class="line-item">
+          <span class="muted">Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="divider"></div>
+        <div class="line-item total">
+          <span>Total</span>
+          <span class="price">{{ total() | currency }}</span>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" [disabled]="placing()" (click)="checkout()">
+          {{ placing() ? 'Placing order…' : 'Checkout' }}
+        </button>
+        <button class="btn btn-ghost btn-block" (click)="clear()">Clear cart</button>
+      </aside>
+    </div>
+  }
+</div>

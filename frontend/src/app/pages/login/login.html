@@ -1,0 +1,30 @@
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h1>Welcome back</h1>
+    <p class="muted sub">Sign in to continue shopping.</p>
+
+    <form (ngSubmit)="submit()">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" class="input" type="email" name="email" [(ngModel)]="email" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          class="input"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+        />
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="alt muted">New here? <a routerLink="/register">Create an account</a></p>
+    <p class="hint muted">Demo: user0&#64;email.com / 123456</p>
+  </div>
+</div>

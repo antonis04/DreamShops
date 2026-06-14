@@ -1,0 +1,68 @@
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.order {
+  padding: 0;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+
+  .label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+
+  .total {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .price {
+    font-size: 1.2rem;
+  }
+}
+
+.lines {
+  padding: 8px 22px 14px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.qty-tag {
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 32px;
+}
+
+.pname {
+  font-weight: 600;
+}
+
+.lp {
+  margin-left: auto;
+  font-weight: 600;
+}

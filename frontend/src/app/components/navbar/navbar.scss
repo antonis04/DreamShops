@@ -1,0 +1,89 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  span {
+    color: var(--primary);
+  }
+  .logo {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+
+  a {
+    font-weight: 600;
+    color: var(--text-soft);
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+
+    &:hover,
+    &.active {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+  }
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-btn {
+  position: relative;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 4px;
+
+  .badge {
+    position: absolute;
+    top: -4px;
+    right: -8px;
+  }
+}
+
+.user-chip {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .user-chip {
+    display: none;
+  }
+  .nav-inner {
+    gap: 16px;
+  }
+}

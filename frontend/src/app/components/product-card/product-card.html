@@ -1,0 +1,24 @@
+<article class="card product">
+  <a [routerLink]="['/product', product().id]" class="thumb">
+    @if (img()) {
+      <img [src]="img()" [alt]="product().name" />
+    } @else {
+      <div class="placeholder" [style.background]="gradient()">
+        {{ product().name.charAt(0) }}
+      </div>
+    }
+    @if (product().inventory <= 0) {
+      <span class="sold-out">Sold out</span>
+    }
+  </a>
+  <div class="body">
+    <span class="brand">{{ product().brand }}</span>
+    <a [routerLink]="['/product', product().id]" class="name">{{ product().name }}</a>
+    <div class="foot">
+      <span class="price">{{ product().price | currency }}</span>
+      <button class="btn btn-primary add" [disabled]="product().inventory <= 0" (click)="add.emit()">
+        Add
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,59 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">New season · Curated picks</p>
+      <h1>Everything you need,<br />in one dreamy shop.</h1>
+      <p class="lede muted">Browse our catalogue, fill your cart and check out in seconds.</p>
+      <a href="#catalogue" class="btn btn-primary btn-lg">Start shopping</a>
+    </div>
+    <div class="hero-art">🛍️</div>
+  </div>
+</section>
+
+<div class="container page" id="catalogue">
+  <div class="section-head">
+    <div>
+      <h1>Catalogue</h1>
+      <p class="muted">{{ filtered().length }} products available</p>
+    </div>
+    <input
+      class="input search"
+      type="search"
+      placeholder="Search products or brands…"
+      [(ngModel)]="search"
+    />
+  </div>
+
+  @if (categories().length) {
+    <div class="chips">
+      <button class="chip" [class.active]="!activeCategory()" (click)="activeCategory.set(null)">
+        All
+      </button>
+      @for (c of categories(); track c.id) {
+        <button
+          class="chip"
+          [class.active]="activeCategory() === c.name"
+          (click)="activeCategory.set(c.name)"
+        >
+          {{ c.name }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="spinner"></div>
+  } @else if (filtered().length === 0) {
+    <div class="empty-state">
+      <div class="icon">📦</div>
+      <h3>No products found</h3>
+      <p>Try a different search or category.</p>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (p of filtered(); track p.id) {
+        <app-product-card [product]="p" (add)="addToCart(p)" />
+      }
+    </div>
+  }
+</div>

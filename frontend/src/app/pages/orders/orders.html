@@ -1,0 +1,51 @@
+<div class="container page">
+  <div class="section-head">
+    <h1>Your Orders</h1>
+  </div>
+
+  @if (loading()) {
+    <div class="spinner"></div>
+  } @else if (orders().length === 0) {
+    <div class="empty-state">
+      <div class="icon">🧾</div>
+      <h3>No orders yet</h3>
+      <p>When you place an order it will show up here.</p>
+      <a routerLink="/" class="btn btn-primary">Start shopping</a>
+    </div>
+  } @else {
+    <div class="orders">
+      @for (order of orders(); track orderId(order)) {
+        <div class="card order">
+          <div class="head">
+            <div>
+              <span class="muted label">Order</span>
+              <strong>#{{ orderId(order) }}</strong>
+            </div>
+            <div>
+              <span class="muted label">Date</span>
+              <strong>{{ order.orderDate | date: 'mediumDate' }}</strong>
+            </div>
+            <div>
+              <span class="muted label">Status</span>
+              <span class="pill" [class]="statusClass(order.status)">{{ order.status }}</span>
+            </div>
+            <div class="total">
+              <span class="muted label">Total</span>
+              <span class="price">{{ order.totalAmount | currency }}</span>
+            </div>
+          </div>
+          <div class="lines">
+            @for (item of order.items; track item.productId) {
+              <div class="line">
+                <span class="qty-tag">{{ item.quantity }}×</span>
+                <span class="pname">{{ item.productName }}</span>
+                <span class="muted">{{ item.productBrand }}</span>
+                <span class="lp">{{ item.price * item.quantity | currency }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

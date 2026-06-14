@@ -1,0 +1,52 @@
+<div class="container page">
+  <a routerLink="/" class="back muted">← Back to shop</a>
+
+  @if (loading()) {
+    <div class="spinner"></div>
+  } @else if (product(); as p) {
+    <div class="detail">
+      <div class="media card">
+        @if (img(p); as src) {
+          <img [src]="src" [alt]="p.name" />
+        } @else {
+          <div class="placeholder">{{ p.name.charAt(0) }}</div>
+        }
+      </div>
+
+      <div class="info">
+        <span class="brand">{{ p.brand }}</span>
+        <h1>{{ p.name }}</h1>
+        @if (p.category) {
+          <span class="pill pill-success">{{ p.category.name }}</span>
+        }
+        <p class="price">{{ p.price | currency }}</p>
+        <p class="desc">{{ p.description || 'No description provided for this product.' }}</p>
+
+        <p class="stock" [class.out]="p.inventory <= 0">
+          @if (p.inventory > 0) {
+            ● {{ p.inventory }} in stock
+          } @else {
+            ● Currently out of stock
+          }
+        </p>
+
+        <div class="buy">
+          <div class="qty">
+            <button (click)="dec()" [disabled]="qty() <= 1">−</button>
+            <span>{{ qty() }}</span>
+            <button (click)="inc()" [disabled]="qty() >= p.inventory">+</button>
+          </div>
+          <button class="btn btn-primary btn-lg" [disabled]="p.inventory <= 0" (click)="addToCart(p)">
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <div class="icon">🔍</div>
+      <h3>Product not found</h3>
+      <a routerLink="/" class="btn btn-ghost">Return to shop</a>
+    </div>
+  }
+</div>
